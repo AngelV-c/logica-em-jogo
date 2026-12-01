@@ -148,6 +148,34 @@ export function registrarBlocos() {
   };
 }
 
+// Menu do botao direito (ou toque longo): so o que ajuda a crianca, com palavras simples.
+const ITENS_DO_MENU = ['undoWorkspace', 'redoWorkspace', 'cleanWorkspace', 'blockDuplicate', 'blockDelete'];
+let menuSimplificado = false;
+
+export function simplificarMenu() {
+  if (menuSimplificado) return;
+  menuSimplificado = true;
+  const registro = Blockly.ContextMenuRegistry.registry;
+  const todos = ['collapseWorkspace', 'expandWorkspace', 'workspaceDelete', 'blockComment', 'blockInline',
+    'blockCollapseExpand', 'blockDisable', 'blockHelp'];
+  for (const id of todos) {
+    if (ITENS_DO_MENU.includes(id)) continue;
+    try {
+      registro.unregister(id);
+    } catch {
+      // item ja nao existe nesta versao do Blockly
+    }
+  }
+  Object.assign(Blockly.Msg, {
+    UNDO: 'Desfazer',
+    REDO: 'Refazer',
+    CLEAN_UP: 'Organizar os blocos',
+    DUPLICATE_BLOCK: 'Copiar',
+    DELETE_BLOCK: 'Apagar bloco',
+    DELETE_X_BLOCKS: 'Apagar %1 blocos',
+  });
+}
+
 let tema = null;
 
 // Tema dos blocos: texto grande e chapeu no bloco "ao comecar".

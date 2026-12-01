@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre · Lógica em Jogo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-texto">
+  <header class="topo">
+    <a class="botao botao-voltar" href="index.html">← Início</a>
+    <h1>Sobre o projeto</h1>
+  </header>
+
+  <main>
+    <h2>O que é</h2>
+    <p>
+      Lógica em Jogo é um site gratuito, sem cadastro, com 24 desafios de lógica e programação em
+      blocos para crianças de 8 a 12 anos. A criança monta o caminho de um robô encaixando blocos
+      e vê o robô seguir cada passo.
+    </p>
+
+    <h2>Quem fez</h2>
+    <p>
+      Projeto de extensão de Angelo Artur Vilani, acadêmico de Ciência da Computação da
+      Universidade Estadual do Oeste do Paraná (Unioeste), campus de Foz do Iguaçu.
+    </p>
+
+    <h2>Privacidade</h2>
+    <p>
+      O site não coleta nenhum dado de quem joga. Não há cadastro, cookies, anúncios nem
+      ferramentas de rastreamento.
+    </p>
+    <p>
+      As estrelas e os programas montados ficam guardados só neste navegador, para a criança
+      continuar de onde parou. Nada disso sai do aparelho. Em computadores usados por várias
+      pessoas, dá para apagar tudo com o botão abaixo.
+    </p>
+    <p>
+      <button id="botao-apagar" class="botao botao-secundario" type="button">Apagar meu progresso neste navegador</button>
+    </p>
+    <p id="apagar-resultado" role="status" aria-live="polite"></p>
+
+    <h2>Programas e licenças</h2>
+    <ul>
+      <li>
+        Os blocos usam o <strong>Blockly</strong>, biblioteca de código aberto da Raspberry Pi
+        Foundation (antes mantida pelo Google), sob a licença Apache 2.0.
+        <a href="vendor/blockly/LICENSE.txt">Texto da licença</a>.
+      </li>
+      <li>O robô, a estrela e a grade foram desenhados pelo próprio projeto, sem imagens de terceiros.</li>
+      <li>O site usa as fontes que já vêm no aparelho. Nenhuma fonte ou arquivo é baixado de outros sites.</li>
+    </ul>
+  </main>
+
+  <footer class="rodape">
+    <nav class="links-rodape" aria-label="Outras páginas">
+      <a href="index.html">Início</a>
+      <a href="professor.html">Para professores</a>
+    </nav>
+  </footer>
+
+  <script type="module">
+    import { apagarTudo } from './src/progresso.js';
+
+    document.getElementById('botao-apagar').addEventListener('click', () => {
+      if (!window.confirm('Apagar todas as estrelas e programas guardados neste navegador?')) return;
+      const ok = apagarTudo();
+      document.getElementById('apagar-resultado').textContent = ok
+        ? 'Pronto! O progresso foi apagado.'
+        : 'Não foi possível apagar. O navegador pode estar bloqueando o armazenamento.';
+    });
+  </script>
+</body>
+</html>

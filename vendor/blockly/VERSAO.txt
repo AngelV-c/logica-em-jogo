@@ -1,2 +1,2 @@
 Blockly 13.5.0 (https://github.com/RaspberryPiFoundation/blockly)
-Licenca: Apache 2.0 (ver LICENSE). Copiado de node_modules por scripts/copiar-blockly.mjs.
+Licenca: Apache 2.0 (ver LICENSE.txt). Copiado de node_modules por scripts/copiar-blockly.mjs.

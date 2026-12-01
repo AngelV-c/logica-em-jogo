@@ -37,9 +37,20 @@
       <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
       <p id="contador" class="contador"></p>
       <p id="aviso-soltos" class="contador" hidden>Os blocos claros estão soltos e não funcionam. Encaixe embaixo de "▶ ao começar".</p>
+      <div class="caixa-dicas">
+        <button id="botao-dica" class="botao botao-secundario" type="button">Quero uma dica</button>
+        <ol id="dicas" class="dicas" aria-live="polite"></ol>
+      </div>
     </section>
 
-    <div id="area-blocos" class="area-blocos" aria-label="Área de blocos"></div>
+    <section class="coluna-blocos" aria-label="Blocos">
+      <div class="barra-blocos">
+        <button id="botao-menor" class="botao botao-secundario" type="button" aria-label="Blocos menores">− Menor</button>
+        <button id="botao-maior" class="botao botao-secundario" type="button" aria-label="Blocos maiores">+ Maior</button>
+        <button id="botao-limpar" class="botao botao-secundario" type="button">Limpar tudo</button>
+      </div>
+      <div id="area-blocos" class="area-blocos"></div>
+    </section>
   </main>
 
   <div id="aviso" class="aviso" hidden>
@@ -47,8 +58,9 @@
     <a class="botao" href="jogar.html?mundo=1&amp;fase=1">Jogar o Mundo 1</a>
   </div>
 
-  <dialog id="vitoria" class="vitoria" aria-labelledby="vitoria-titulo">
-    <h2 id="vitoria-titulo">Você conseguiu! ★</h2>
+  <dialog id="vitoria" class="vitoria" aria-labelledby="vitoria-titulo" aria-describedby="vitoria-estrelas vitoria-blocos">
+    <h2 id="vitoria-titulo">Você conseguiu!</h2>
+    <p id="vitoria-estrelas" class="vitoria-estrelas" role="img"></p>
     <p id="vitoria-blocos"></p>
     <div class="vitoria-botoes">
       <a id="vitoria-proxima" class="botao" href="index.html">Próxima fase →</a>

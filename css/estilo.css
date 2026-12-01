@@ -128,10 +128,29 @@ a.cartao:hover {
   color: var(--texto-suave);
 }
 
+.estrelas-mundo {
+  margin-top: auto;
+  font-weight: 700;
+  color: #7a5300;
+}
+
 .rodape {
   max-width: 960px;
   margin: 40px auto 0;
   color: var(--texto-suave);
+}
+
+.links-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.links-rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
 }
 
 /* Botões */
@@ -181,9 +200,12 @@ a.cartao:hover {
   border-color: #1b5e20;
 }
 
-/* Depois das cores dos botões, para valer também com o mouse em cima. */
+/* Depois das cores dos botões, para valer também com o mouse em cima.
+   aria-disabled: botão "desligado" que continua recebendo o foco do teclado. */
 .botao:disabled,
-.botao:disabled:hover {
+.botao:disabled:hover,
+.botao[aria-disabled="true"],
+.botao[aria-disabled="true"]:hover {
   background: var(--bloqueado);
   border-color: var(--borda);
   color: var(--texto-suave);
@@ -248,7 +270,34 @@ select:focus-visible {
   text-decoration: none;
 }
 
+/* Fase já feita: fundo verde-claro e um visto no canto (não só a cor muda). */
+.fase-link {
+  position: relative;
+}
+
+.fase-link.feita {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.fase-link.feita::after {
+  content: "✓";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+
 .fase-link[aria-current="page"] {
+  border-color: var(--primaria);
   background: var(--primaria);
   color: #ffffff;
 }
@@ -345,8 +394,50 @@ select:focus-visible {
   color: #8a4b00;
 }
 
+.coluna-blocos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.barra-blocos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.barra-blocos .botao {
+  padding: 4px 14px;
+}
+
+#botao-limpar {
+  margin-left: auto;
+}
+
+.caixa-dicas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dicas {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.dicas li {
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--foco);
+  border-radius: 6px;
+  background: #fff8e1;
+}
+
 .area-blocos {
   position: relative;
+  flex: 1;
   min-height: 480px;
   border: 3px solid var(--borda);
   border-radius: var(--raio);
@@ -365,8 +456,9 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  /* Tablet em pé: grade menor para sobrar espaço para os blocos. */
   .cena {
-    max-height: 40vh;
+    max-height: 28vh;
   }
 
   .area-blocos {
@@ -436,6 +528,31 @@ select:focus-visible {
 .vitoria h2 {
   margin-top: 0;
   color: #1b5e20;
+}
+
+.vitoria-estrelas {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #b07800;
+}
+
+/* Menu do botão direito (ou toque longo) do Blockly: letra e itens maiores. */
+.blocklyWidgetDiv .blocklyMenu,
+.blocklyWidgetDiv .blocklyMenuItem {
+  font: 18px system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.blocklyWidgetDiv .blocklyMenuItem {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Atalhos de teclado no menu (Ctrl+Z etc.) confundem as crianças. */
+.blocklyWidgetDiv .blocklyShortcut {
+  display: none;
 }
 
 .vitoria-botoes {

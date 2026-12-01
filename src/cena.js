@@ -36,7 +36,7 @@ function desenharRobo(pai) {
   el('circle', { cx: 7, cy: -6, r: 3, fill: '#0B1F33' }, corpo);
   el('rect', { x: -8, y: 8, width: 16, height: 4, rx: 2, fill: '#BBDEFB' }, corpo);
   // Seta na frente: mostra para onde o robo esta olhando.
-  el('polygon', { points: '0,-31 -9,-20 9,-20', fill: '#F9A825', stroke: '#5D4300', 'stroke-width': 2, 'stroke-linejoin': 'round' }, corpo);
+  el('polygon', { points: '0,-31 -9,-20 9,-20', fill: '#FFD54F', stroke: '#5D4300', 'stroke-width': 2, 'stroke-linejoin': 'round' }, corpo);
   return robo;
 }
 

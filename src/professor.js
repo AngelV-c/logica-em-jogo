@@ -108,7 +108,7 @@ function mostrarBlocos(container, nivel) {
 function cartaoDaFase(nivel) {
   const meta = nivel.limite
     ? `Limite: ${nivel.maxBlocos} blocos (não dá para usar mais).`
-    : `Meta: até ${nivel.maxBlocos} blocos.`;
+    : `Meta para 3 estrelas: até ${nivel.maxBlocos} blocos.`;
   // O desenho em blocos e so para ver: fica fora do Tab e do leitor de tela (inert).
   // A versao em texto, logo acima, tem o mesmo conteudo.
   const blocos = criar('div', { class: 'solucao-blocos' });
@@ -119,7 +119,7 @@ function cartaoDaFase(nivel) {
     criar('summary', {}, criar('h3', { texto: `Fase ${nivel.fase}: ${nivel.titulo}` })),
     criar('p', { texto: `Instrução: ${nivel.instrucao}` }),
     criar('p', { texto: meta }),
-    criar('h4', { texto: 'Dicas' }),
+    criar('h4', { texto: 'Dicas (no jogo, aparecem uma por vez)' }),
     criar('ol', {}, ...nivel.dicas.map((dica) => criar('li', { texto: dica }))),
     criar('h4', { texto: 'Uma solução' }),
     criar('pre', { class: 'solucao-texto', texto: solucaoEmTexto(nivel.solucao) }),
