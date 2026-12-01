@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogar · Lógica em Jogo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-jogo">
+  <header class="topo">
+    <a class="botao botao-voltar" href="index.html">← Início</a>
+    <h1 id="titulo-fase">Mundo 1 · Fase 1</h1>
+  </header>
+
+  <main class="jogo">
+    <p id="instrucao" class="instrucao">Arraste os blocos da esquerda e encaixe um embaixo do outro.</p>
+    <div id="area-blocos" class="area-blocos" aria-label="Área de blocos"></div>
+    <div id="aviso" class="aviso" hidden>
+      <p>Este mundo ainda está sendo construído.</p>
+      <a class="botao" href="jogar.html?mundo=1&amp;fase=1">Jogar o Mundo 1</a>
+    </div>
+  </main>
+
+  <script src="vendor/blockly/blockly_compressed.js"></script>
+  <script src="vendor/blockly/blocks_compressed.js"></script>
+  <script src="vendor/blockly/msg/pt-br.js"></script>
+  <script type="module" src="src/jogo.js"></script>
+</body>
+</html>

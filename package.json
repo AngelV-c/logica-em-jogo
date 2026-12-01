@@ -1,0 +1,15 @@
+{
+  "name": "logica-em-jogo",
+  "version": "0.1.0",
+  "description": "Desafios de logica e programacao em blocos para criancas de 8 a 12 anos.",
+  "private": true,
+  "author": "Angelo Artur Vilani",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/copiar-blockly.mjs",
+    "servidor": "python -m http.server 8000"
+  },
+  "devDependencies": {
+    "blockly": "13.5.0"
+  }
+}
