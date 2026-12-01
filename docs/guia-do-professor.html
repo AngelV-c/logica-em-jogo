@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia do professor · Lógica em Jogo</title>
+  <link rel="stylesheet" href="documento.css">
+</head>
+<body>
+  <nav class="barra nao-imprimir" aria-label="Navegação">
+    <a href="../index.html">← Voltar ao jogo</a>
+    <a href="../professor.html">Modo professor</a>
+    <a href="atividades-desplugadas.html">Atividades desplugadas</a>
+    <button type="button" onclick="window.print()">Imprimir ou salvar em PDF</button>
+  </nav>
+
+  <header>
+    <h1>Lógica em Jogo: guia do professor</h1>
+    <p class="subtitulo">Desafios de lógica e programação em blocos para crianças de 8 a 12 anos</p>
+  </header>
+
+  <main>
+    <h2 id="o-que-e">1. O que é</h2>
+    <p>
+      Lógica em Jogo é um site gratuito, sem cadastro, com 24 desafios organizados em 6 mundos.
+      Em cada desafio, a criança monta um programa encaixando blocos (andar, virar, repetir, decidir)
+      para levar um robô até uma estrela. Depois, clica em "Começar" e vê o robô fazer cada passo,
+      com o bloco da vez destacado.
+    </p>
+    <p>
+      O objetivo é trabalhar o pensamento computacional: seguir e criar sequências de instruções,
+      reconhecer padrões, tomar decisões com condições, criar regras gerais e dar nome a partes de
+      um programa. Não é preciso saber programar. A criança só digita números no bloco "repita" e, no Mundo 5, o nome das funções.
+    </p>
+
+    <div class="caixa">
+      <p><strong>Do que você precisa</strong></p>
+      <ul>
+        <li>Computador ou tablet com navegador atualizado (Chrome, Firefox, Edge ou Safari).</li>
+        <li>Internet para abrir o site e para trocar de fase. Durante uma fase, o robô roda no próprio navegador, e nenhum dado da criança é enviado.</li>
+        <li>Opcional: projetor, para mostrar soluções e conversar com a turma.</li>
+        <li>Para as atividades desplugadas: fita crepe, papel e os cartões do material de atividades.</li>
+      </ul>
+    </div>
+
+    <h2 id="tela">2. Como é a tela do jogo</h2>
+    <ul>
+      <li><strong>Grade:</strong> o caminho (casas claras), as paredes (verde-escuro), o robô e a estrela. A seta amarela mostra para onde o robô está virado.</li>
+      <li><strong>Caixa de blocos (à esquerda da área branca):</strong> os blocos liberados naquela fase. A criança arrasta o bloco para a área branca.</li>
+      <li><strong>"▶ ao começar":</strong> o programa começa nesse bloco. Só roda o que estiver encaixado embaixo dele. Blocos soltos ficam claros e não funcionam.</li>
+      <li><strong>Começar e Recomeçar:</strong> "Começar" roda o programa passo a passo. "Recomeçar" para e volta o robô ao início.</li>
+      <li><strong>Velocidade:</strong> devagar, normal ou rápido. Devagar ajuda a acompanhar o que está acontecendo.</li>
+      <li><strong>Quero uma dica:</strong> mostra até 3 dicas, uma por vez. A última dica praticamente dá a resposta.</li>
+      <li><strong>Blocos usados e meta:</strong> a criança vê quantos blocos usou. Chegando à estrela com a meta ou menos, ganha 3 estrelas. Com até 2 blocos a mais, 2 estrelas. Acima disso, 1 estrela.</li>
+      <li><strong>Menor, Maior e Limpar tudo:</strong> mudam o tamanho dos blocos e apagam o programa da fase.</li>
+    </ul>
+    <p>
+      Todas as fases ficam abertas: a criança pode escolher por onde começar. As estrelas e o último
+      programa de cada fase ficam guardados no navegador daquele aparelho.
+    </p>
+
+    <h2 id="mundos">3. Os 6 mundos</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Mundo</th><th scope="col">Conceito</th><th scope="col">Blocos novos</th><th scope="col">O que a criança aprende</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Sequência</td><td>andar para frente, virar à esquerda, virar à direita</td><td>Um programa é uma lista de passos feitos em ordem. Esquerda e direita são do ponto de vista do robô.</td></tr>
+        <tr><td>2</td><td>Repetição</td><td>repita N vezes</td><td>Perceber o pedaço que se repete e escrever menos blocos.</td></tr>
+        <tr><td>3</td><td>Condições</td><td>se houver caminho (à frente, à esquerda, à direita), com ou sem "senão"</td><td>O robô olha antes de agir e decide o que fazer.</td></tr>
+        <tr><td>4</td><td>Repetir até chegar</td><td>repita até chegar à estrela</td><td>Repetir sem contar, até algo acontecer. Uma regra geral serve para caminhos diferentes.</td></tr>
+        <tr><td>5</td><td>Funções</td><td>função (com nome) e o bloco para usá-la</td><td>Dar nome a um grupo de passos e usar esse nome várias vezes.</td></tr>
+        <tr><td>6</td><td>Desafio final</td><td>nenhum (usa os anteriores)</td><td>Juntar tudo, com um limite de blocos que não dá para passar.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      O <a href="../professor.html">modo professor</a> mostra, para cada fase, a instrução, a meta,
+      as dicas e uma solução (em texto e em blocos). O link "Abrir no jogo com a solução montada"
+      é útil para mostrar no projetor. Abrir a solução assim não dá estrelas nem apaga o programa
+      que a criança fez naquele aparelho.
+    </p>
+
+    <h2 id="aulas">4. Sugestão de sequência de aulas</h2>
+    <p>
+      Seis encontros de cerca de 50 minutos, um por mundo. Cada encontro tem três partes:
+      aquecimento sem computador, jogo e conversa final. Nos encontros 1, 3 e 6 o aquecimento leva 15 minutos: monte a grade no chão antes da aula (ou use a grade impressa) e encurte um pouco o jogo. Ajuste o tempo à sua turma.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Encontro</th><th scope="col">Aquecimento (10 a 15 min)</th><th scope="col">Jogo (25 a 30 min)</th><th scope="col">Conversa (10 min)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Robô humano</td><td>Mundo 1</td><td>"Esquerda do robô é sempre a sua esquerda?"</td></tr>
+        <tr><td>2</td><td>Caça aos padrões</td><td>Mundo 2</td><td>"Como você descobriu o que se repete?"</td></tr>
+        <tr><td>3</td><td>Se houver caminho</td><td>Mundo 3</td><td>"Por que o mesmo programa funcionou em caminhos diferentes?"</td></tr>
+        <tr><td>4</td><td>Até chegar</td><td>Mundo 4</td><td>"O que acontece se o robô nunca chegar?"</td></tr>
+        <tr><td>5</td><td>Receita com nome</td><td>Mundo 5</td><td>"Que nomes ajudaram a entender o programa?"</td></tr>
+        <tr><td>6</td><td>Mão na parede</td><td>Mundo 6</td><td>"Qual foi a ideia que mais ajudou nos desafios?"</td></tr>
+      </tbody>
+    </table>
+    <p>
+      As atividades de aquecimento estão no material
+      <a href="atividades-desplugadas.html">Atividades desplugadas</a>, com cartões para recortar.
+    </p>
+
+    <h2 id="erros">5. Dificuldades comuns e como ajudar</h2>
+    <h3>Mundo 1: sequência</h3>
+    <ul>
+      <li><strong>Confundir esquerda e direita.</strong> Quando o robô está virado para baixo, a esquerda dele é a direita de quem olha a tela. Peça para a criança se virar na mesma direção do robô, ou girar a folha.</li>
+      <li><strong>Achar que virar também anda.</strong> Virar só gira o robô na mesma casa. Use a velocidade "Devagar" para mostrar.</li>
+      <li><strong>Contar casas errado.</strong> Peça para seguir o caminho com o dedo, contando em voz alta.</li>
+    </ul>
+    <h3>Mundo 2: repetição</h3>
+    <ul>
+      <li><strong>Colocar no "repita" só parte do padrão.</strong> Peça para a criança falar o padrão em voz alta antes de montar ("anda, vira, anda, vira").</li>
+      <li><strong>Número errado de vezes.</strong> Rodar devagar e contar as voltas junto com o destaque do bloco.</li>
+    </ul>
+    <h3>Mundo 3: condições</h3>
+    <ul>
+      <li><strong>Esquecer que o robô olha para os lados dele.</strong> "Caminho à esquerda" é a esquerda do robô.</li>
+      <li><strong>Encaixar fora do lugar.</strong> O que fica dentro do "se" só acontece quando a condição é verdadeira. O que fica no "senão" acontece quando ela é falsa.</li>
+    </ul>
+    <h3>Mundo 4: repetir até chegar</h3>
+    <ul>
+      <li><strong>Laço sem fim.</strong> Se o robô nunca chega, o jogo para sozinho e avisa que ele deu passos demais. É uma ótima hora para perguntar: "o que o robô faz quando não pode andar?".</li>
+    </ul>
+    <h3>Mundo 5: funções</h3>
+    <ul>
+      <li><strong>Criar a função e não usar.</strong> A função só roda quando o bloco com o nome dela está embaixo de "ao começar". O bloco para usar aparece na caixa depois que a função é criada.</li>
+      <li><strong>Trocar o nome.</strong> Clique (ou toque) no nome da função para mudar. Nomes que dizem o que a função faz ("degrau", "pedra") ajudam a ler o programa.</li>
+    </ul>
+    <h3>Mundo 6: desafio final</h3>
+    <ul>
+      <li><strong>Limite de blocos.</strong> A caixa de blocos fica desligada quando o limite é atingido. Apagar blocos soltos libera espaço.</li>
+      <li><strong>Labirinto final.</strong> A dica é a regra da "mão direita na parede". Vale fazer a atividade desplugada antes.</li>
+    </ul>
+
+    <h2 id="mediacao">6. Dicas de mediação</h2>
+    <ul>
+      <li><strong>Errar faz parte.</strong> Quando o robô bate na parede, o bloco destacado mostra onde o erro aconteceu. Pergunte "o que você esperava que acontecesse aqui?" antes de dar a resposta.</li>
+      <li><strong>Trabalho em dupla.</strong> Uma criança arrasta os blocos e a outra confere o caminho. Troquem a cada fase.</li>
+      <li><strong>Dicas aos poucos.</strong> Incentive a usar uma dica por vez. A terceira dica quase entrega a solução.</li>
+      <li><strong>Mais de uma resposta certa.</strong> O jogo aceita qualquer programa que leve o robô até a estrela. Compare soluções diferentes da turma no projetor.</li>
+      <li><strong>Estrelas não são nota.</strong> A meta de blocos é um desafio extra. Chegar à estrela já é um acerto.</li>
+    </ul>
+
+    <h2 id="avaliacao">7. Como acompanhar a aprendizagem</h2>
+    <p>
+      O jogo não coleta dados e não tem painel de notas. Para acompanhar a turma, observe e converse:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Observe se a criança…</th><th scope="col">Pergunta que ajuda</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>prevê o que o robô vai fazer antes de clicar em Começar</td><td>"Onde o robô vai parar?"</td></tr>
+        <tr><td>encontra sozinha o bloco onde está o erro</td><td>"Em que bloco o robô fez algo diferente do que você queria?"</td></tr>
+        <tr><td>usa "repita" e funções para encurtar o programa</td><td>"Dá para fazer com menos blocos?"</td></tr>
+        <tr><td>explica o programa com as próprias palavras</td><td>"Conte para a sua dupla o que este programa faz."</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Se quiser registrar o progresso, peça para cada criança anotar numa folha as estrelas de cada
+      mundo (elas aparecem na página inicial do jogo).
+    </p>
+
+    <h2 id="privacidade">8. Privacidade e uso no laboratório</h2>
+    <ul>
+      <li>O site não pede cadastro e não envia nenhum dado de quem joga. Não usa cookies nem ferramentas de rastreamento.</li>
+      <li>Estrelas e programas ficam guardados só no navegador do aparelho. Em outro computador, a criança começa do zero.</li>
+      <li>Em computadores compartilhados, apague o progresso no fim da aula pelo botão da página <a href="../sobre.html">Sobre</a>.</li>
+      <li>Em janela anônima, o progresso some quando a janela é fechada. Com o armazenamento do navegador bloqueado, o jogo funciona, mas não guarda nada.</li>
+    </ul>
+
+    <h2 id="creditos">9. Créditos</h2>
+    <p>
+      Projeto de extensão de Angelo Artur Vilani, acadêmico de Ciência da Computação da Unioeste,
+      campus de Foz do Iguaçu. Os blocos usam a biblioteca Blockly (licença Apache 2.0).
+      Mais informações na página <a href="../sobre.html">Sobre</a>.
+    </p>
+  </main>
+</body>
+</html>

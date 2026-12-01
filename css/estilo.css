@@ -583,6 +583,18 @@ select:focus-visible {
   margin-top: 32px;
 }
 
+.caixa-professor {
+  margin: 16px 0;
+  padding: 4px 20px;
+  border: 3px solid var(--primaria);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.caixa-professor li {
+  margin: 6px 0;
+}
+
 .fase-professor {
   margin: 12px 0;
   padding: 4px 16px;
