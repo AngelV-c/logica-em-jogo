@@ -100,6 +100,8 @@ const DEFINICOES = [
   },
 ];
 
+const NOME_NOVA_FUNCAO = 'minha função';
+
 // Tipo do bloco -> nome usado na lista `blocos` dos niveis.
 const NOME_NA_LISTA = {
   procedures_defnoreturn: 'funcao',
@@ -121,7 +123,7 @@ export function registrarBlocos() {
   // Textos das funcoes (blocos de procedimento do Blockly) para criancas.
   Object.assign(Blockly.Msg, {
     PROCEDURES_DEFNORETURN_TITLE: 'função',
-    PROCEDURES_DEFNORETURN_PROCEDURE: 'meu caminho',
+    PROCEDURES_DEFNORETURN_PROCEDURE: NOME_NOVA_FUNCAO,
     PROCEDURES_DEFNORETURN_TOOLTIP: 'Dê um nome a um grupo de blocos. Depois use o nome para repetir esse grupo.',
     PROCEDURES_CALLNORETURN_TOOLTIP: 'Faz todos os blocos da função "%1".',
     PROCEDURES_CREATE_DO: 'Criar bloco "%1"',
@@ -146,13 +148,28 @@ export function registrarBlocos() {
   };
 }
 
+let tema = null;
+
+// Tema dos blocos: texto grande e chapeu no bloco "ao comecar".
+export function temaDoJogo() {
+  tema ??= Blockly.Theme.defineTheme('logicaEmJogo', {
+    name: 'logicaEmJogo',
+    base: Blockly.Themes.Classic,
+    startHats: true,
+    // Tamanho em pontos: 14pt fica perto de 19 px, acima do minimo de 18 px.
+    fontStyle: { family: 'system-ui, "Segoe UI", Roboto, sans-serif', weight: 'bold', size: 14 },
+  });
+  return tema;
+}
+
 // Caixa de ferramentas sempre aberta (flyout) com os blocos permitidos no nivel.
 // `funcoes` sao os nomes das funcoes ja criadas, para oferecer o bloco de usar cada uma.
 export function caixaDeFerramentas(permitidos, funcoes = []) {
   const contents = [];
   for (const nome of permitidos) {
     if (nome === 'funcao') {
-      contents.push({ kind: 'block', type: 'procedures_defnoreturn' });
+      // Sem o nome aqui, o Blockly 13 mostra a funcao com o campo de nome vazio.
+      contents.push({ kind: 'block', type: 'procedures_defnoreturn', fields: { NAME: NOME_NOVA_FUNCAO } });
       for (const funcao of funcoes) {
         contents.push({ kind: 'block', type: 'procedures_callnoreturn', extraState: { name: funcao } });
       }

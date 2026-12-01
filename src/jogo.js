@@ -1,19 +1,11 @@
 // Pagina de jogo: le o mundo e a fase da URL, monta a grade e a area de blocos,
 // roda o programa passo a passo e mostra se o robo chegou.
-import { caixaDeFerramentas, registrarBlocos, workspaceInicial } from './blocos.js';
+import { caixaDeFerramentas, paraBlockly, registrarBlocos, temaDoJogo, workspaceInicial } from './blocos.js';
 import { Cena } from './cena.js';
 import { executar, lerPrograma } from './interpretador.js';
 import { MUNDOS, buscarNivel, niveisDoMundo, prepararNivel, proximoNivel } from './niveis.js';
 
 const Blockly = globalThis.Blockly;
-
-const tema = Blockly.Theme.defineTheme('logicaEmJogo', {
-  name: 'logicaEmJogo',
-  base: Blockly.Themes.Classic,
-  startHats: true,
-  // Tamanho em pontos: 14pt fica perto de 19 px, acima do minimo de 18 px.
-  fontStyle: { family: 'system-ui, "Segoe UI", Roboto, sans-serif', weight: 'bold', size: 14 },
-});
 
 const MENSAGENS = {
   chegou: 'Muito bem! O robô chegou à estrela.',
@@ -88,7 +80,7 @@ function iniciar() {
     toolbox: caixaDeFerramentas(nivel.blocos),
     media: 'vendor/blockly/media/',
     renderer: 'zelos',
-    theme: tema,
+    theme: temaDoJogo(),
     trashcan: true,
     sounds: true,
     comments: false,
@@ -97,7 +89,10 @@ function iniciar() {
     zoom: { controls: true, wheel: false, startScale: 1.0, minScale: 0.6, maxScale: 2 },
     grid: { spacing: 32, length: 3, colour: '#d0d7de', snap: true },
   });
-  Blockly.serialization.workspaces.load(workspaceInicial(), workspace);
+  // ?solucao=1 abre a fase com a solucao montada (link do modo professor, para mostrar na sala).
+  const comSolucao = parametros.get('solucao') === '1';
+  Blockly.serialization.workspaces.load(comSolucao ? paraBlockly(nivel.solucao) : workspaceInicial(), workspace);
+  if (comSolucao) workspace.cleanUp(); // arruma: a funcao nao fica por cima do programa
   // Blocos soltos (fora do "ao comecar" e das funcoes) ficam apagados: eles nao rodam.
   workspace.addChangeListener(Blockly.Events.disableOrphans);
 
@@ -234,6 +229,7 @@ function iniciar() {
     atualizarFuncoes();
   });
   atualizarContador();
+  atualizarFuncoes();
 }
 
 iniciar();

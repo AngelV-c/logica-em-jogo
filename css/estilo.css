@@ -453,6 +453,68 @@ select:focus-visible {
   stroke-width: 6px;
 }
 
+/* Páginas de texto (professor, sobre) */
+
+.pagina-texto main,
+.pagina-texto .topo,
+.pagina-texto .rodape {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.mundo-professor {
+  margin-top: 32px;
+}
+
+.fase-professor {
+  margin: 12px 0;
+  padding: 4px 16px;
+  border: 3px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.fase-professor summary {
+  display: list-item;
+  padding: 8px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.fase-professor summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.fase-professor h4 {
+  margin: 16px 0 4px;
+}
+
+.solucao-texto {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--fundo);
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.solucao-blocos {
+  position: relative;
+  height: 240px;
+  margin: 12px 0;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.solucao-blocos > .injectionDiv {
+  position: absolute;
+  inset: 0;
+}
+
 /* Bloco solto (desativado): o Blockly deixa o texto branco sobre fundo claro. */
 .blocklyDisabled .blocklyText {
   fill: #1f2328 !important;

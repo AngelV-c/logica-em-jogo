@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modo professor · Lógica em Jogo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-texto">
+  <header class="topo">
+    <a class="botao botao-voltar" href="index.html">← Início</a>
+    <h1>Modo professor</h1>
+  </header>
+
+  <main>
+    <p>
+      Esta página mostra o objetivo de cada mundo e, para cada fase, as dicas e uma solução.
+      Existem outras soluções certas: o jogo aceita qualquer programa que leve o robô até a estrela.
+    </p>
+    <p>O jogo não pede cadastro e não envia nenhum dado.</p>
+    <p>
+      Para mostrar uma solução na sala, use o link "Abrir no jogo com a solução montada" e clique em
+      "▶ Começar".
+    </p>
+    <p><button id="abrir-tudo" class="botao botao-secundario" type="button">Abrir todas as fases</button></p>
+
+    <div id="mundos"></div>
+    <noscript><p class="aviso">Para ver as soluções, o navegador precisa estar com o JavaScript ligado.</p></noscript>
+  </main>
+
+  <footer class="rodape">
+    <p><a href="index.html">Voltar ao início</a></p>
+  </footer>
+
+  <script src="vendor/blockly/blockly_compressed.js"></script>
+  <script src="vendor/blockly/blocks_compressed.js"></script>
+  <script src="vendor/blockly/msg/pt-br.js"></script>
+  <script type="module" src="src/professor.js"></script>
+</body>
+</html>

@@ -26,8 +26,14 @@ function rodarSolucao(nivel) {
   return { programa, resultado };
 }
 
-// Quantos mundos ja tem niveis (a Fase 1 entrega os mundos 1 e 2).
-const mundosComNiveis = [...new Set(NIVEIS.map((n) => n.mundo))].sort();
+test('são 24 níveis: 6 mundos com 4 fases cada', () => {
+  assert.equal(NIVEIS.length, 24);
+  assert.equal(MUNDOS.length, 6);
+  for (const mundo of MUNDOS) {
+    const fases = NIVEIS.filter((n) => n.mundo === mundo.numero).map((n) => n.fase).sort();
+    assert.deepEqual(fases, [1, 2, 3, 4], `mundo ${mundo.numero} precisa das fases 1 a 4`);
+  }
+});
 
 test('dados dos níveis estão completos', () => {
   const ids = new Set();
@@ -42,10 +48,9 @@ test('dados dos níveis estão completos', () => {
     assert.ok(nivel.dicas.length >= 1 && nivel.dicas.length <= 3, `${nivel.id}: de 1 a 3 dicas`);
     assert.ok(Number.isInteger(nivel.maxBlocos) && nivel.maxBlocos > 0, `${nivel.id}: maxBlocos`);
     assert.doesNotThrow(() => prepararNivel(nivel), `${nivel.id}: mapa inválido`);
-  }
-  for (const mundo of mundosComNiveis) {
-    const fases = NIVEIS.filter((n) => n.mundo === mundo).map((n) => n.fase).sort();
-    assert.deepEqual(fases, [1, 2, 3, 4], `mundo ${mundo} precisa das fases 1 a 4`);
+    for (const nome of nivel.blocos) {
+      assert.ok(nome === 'funcao' || Blockly.Blocks[nome], `${nivel.id}: bloco "${nome}" não existe`);
+    }
   }
 });
 
@@ -61,6 +66,8 @@ for (const nivel of NIVEIS) {
     for (const tipo of programa.tipos) {
       assert.ok(nivel.blocos.includes(nomeNaLista(tipo)), `bloco "${tipo}" não está liberado no nível`);
     }
+    // Folga grande para o limite de passos: a solução de referência nunca chega perto dele.
+    assert.ok(resultado.passos.length <= LIMITE_PASSOS / 2, `${resultado.passos.length} passos`);
   });
 }
 
