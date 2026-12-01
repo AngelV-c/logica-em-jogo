@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Desafios de logica e programacao em blocos para criancas de 8 a 12 anos.",
   "private": true,
+  "license": "MIT",
   "author": "Angelo Artur Vilani",
   "type": "module",
   "scripts": {
