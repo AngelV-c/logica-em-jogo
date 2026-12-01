@@ -7,18 +7,53 @@
   <meta name="description" content="Desafios de lógica com blocos para crianças de 8 a 12 anos. Grátis e sem cadastro.">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body class="pagina-mapa">
   <header class="apresentacao">
-    <h1>Lógica em Jogo</h1>
-    <p>Monte o caminho do robô com blocos e leve o robô até a estrela.</p>
-    <p>É grátis e não precisa de cadastro.</p>
+    <div class="apresentacao-texto">
+      <h1>Lógica em Jogo</h1>
+      <p>Monte o caminho do robô Bit com blocos e leve ele até a estrela.</p>
+      <p>É grátis e não precisa de cadastro.</p>
+    </div>
+    <div class="painel-jogador">
+      <svg id="robo-mapa" class="robo-mapa" viewBox="-36 -40 72 72" role="img" aria-label="Robô Bit" xmlns="http://www.w3.org/2000/svg"></svg>
+      <p id="total-estrelas" class="total-estrelas"></p>
+      <a id="botao-continuar" class="botao botao-comecar botao-grande" href="jogar.html?mundo=1&amp;fase=1">▶ Começar a jogar</a>
+    </div>
   </header>
 
   <main>
-    <h2>Escolha um mundo</h2>
+    <h2>Mapa da aventura</h2>
     <ol id="mapa" class="mapa"></ol>
     <noscript><p class="aviso">Para jogar, o navegador precisa estar com o JavaScript ligado.</p></noscript>
+
+    <section class="secao-premios" aria-labelledby="titulo-medalhas">
+      <h2 id="titulo-medalhas">Minhas medalhas</h2>
+      <p id="contagem-medalhas" class="subtitulo-premios"></p>
+      <ul id="medalhas" class="medalhas"></ul>
+    </section>
+
+    <section class="secao-premios" aria-labelledby="titulo-cores">
+      <h2 id="titulo-cores">Cor do robô</h2>
+      <p class="subtitulo-premios">Ganhe estrelas para liberar cores novas.</p>
+      <div id="cores" class="cores"></div>
+    </section>
+
+    <section class="secao-premios" aria-labelledby="titulo-jogador">
+      <h2 id="titulo-jogador">Outra pessoa vai jogar?</h2>
+      <p>Neste computador ficam guardadas as estrelas, as medalhas e os blocos de quem jogou.</p>
+      <button id="botao-trocar" class="botao botao-secundario" type="button">Começar do zero</button>
+      <p id="trocar-resultado" role="status" aria-live="polite"></p>
+    </section>
   </main>
+
+  <dialog id="confirmar-troca" class="janela" aria-labelledby="troca-titulo">
+    <h2 id="troca-titulo">Começar do zero?</h2>
+    <p>Isso apaga as estrelas, as medalhas e os blocos guardados neste computador.</p>
+    <div class="vitoria-botoes">
+      <button id="troca-nao" class="botao botao-secundario" type="button" autofocus>Não, voltar</button>
+      <button id="troca-sim" class="botao botao-parar" type="button">Sim, apagar tudo</button>
+    </div>
+  </dialog>
 
   <footer class="rodape">
     <nav class="links-rodape" aria-label="Outras páginas">

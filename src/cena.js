@@ -24,26 +24,28 @@ function pontosDaEstrela(raioFora, raioDentro) {
 }
 
 // Robo desenhado virado para cima (norte), centrado em (0, 0).
-function desenharRobo(pai) {
+// `cor` vem de src/recompensas.js (cores liberadas pelas estrelas).
+export function desenharRobo(pai, cor) {
   const robo = el('g', { class: 'robo' }, pai);
   const corpo = el('g', { class: 'robo-corpo' }, robo);
   el('rect', { x: -24, y: -12, width: 8, height: 26, rx: 3, fill: '#263238' }, corpo); // roda
   el('rect', { x: 16, y: -12, width: 8, height: 26, rx: 3, fill: '#263238' }, corpo); // roda
-  el('rect', { x: -17, y: -18, width: 34, height: 38, rx: 9, fill: '#1565C0', stroke: '#0B3570', 'stroke-width': 3 }, corpo);
+  el('rect', { x: -17, y: -18, width: 34, height: 38, rx: 9, fill: cor.cor, stroke: cor.borda, 'stroke-width': 3, class: 'robo-pele' }, corpo);
   el('circle', { cx: -7, cy: -4, r: 6, fill: '#FFFFFF' }, corpo);
   el('circle', { cx: 7, cy: -4, r: 6, fill: '#FFFFFF' }, corpo);
   el('circle', { cx: -7, cy: -6, r: 3, fill: '#0B1F33' }, corpo);
   el('circle', { cx: 7, cy: -6, r: 3, fill: '#0B1F33' }, corpo);
-  el('rect', { x: -8, y: 8, width: 16, height: 4, rx: 2, fill: '#BBDEFB' }, corpo);
-  // Seta na frente: mostra para onde o robo esta olhando.
-  el('polygon', { points: '0,-31 -9,-20 9,-20', fill: '#FFD54F', stroke: '#5D4300', 'stroke-width': 2, 'stroke-linejoin': 'round' }, corpo);
+  el('rect', { x: -8, y: 8, width: 16, height: 4, rx: 2, fill: '#FFFFFF', opacity: 0.8 }, corpo);
+  // Seta grande na frente: mostra para onde o robo esta olhando.
+  el('polygon', { points: '0,-33 -12,-19 12,-19', fill: '#FFD54F', stroke: '#5D4300', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, corpo);
   return robo;
 }
 
 export class Cena {
-  constructor(svg, nivel) {
+  constructor(svg, nivel, cor) {
     this.svg = svg;
     this.nivel = nivel;
+    this.cor = cor;
     this.timers = [];
     this.desenhar();
     this.reiniciar();
@@ -77,6 +79,8 @@ export class Cena {
     }
 
     this.rastro = el('g', { class: 'rastro' }, svg);
+    // Casa que o robo olhou num "se" (verde: tem caminho; vermelho: nao tem).
+    this.olhar = el('rect', { class: 'casa-olhada', width: TAM - 8, height: TAM - 8, rx: 10, visibility: 'hidden' }, svg);
 
     this.estrela = el('g', { transform: `translate(${centro(objetivo.x)} ${centro(objetivo.y)})` }, svg);
     el('polygon', {
@@ -88,7 +92,7 @@ export class Cena {
       'stroke-linejoin': 'round',
     }, this.estrela);
 
-    this.robo = desenharRobo(svg);
+    this.robo = desenharRobo(svg, this.cor);
   }
 
   limparTimers() {
@@ -111,6 +115,7 @@ export class Cena {
     this.rastro.replaceChildren();
     this.estrela.querySelector('.estrela').classList.remove('estrela-pegou');
     this.robo.classList.remove('robo-bateu');
+    this.olhar.setAttribute('visibility', 'hidden');
     this.posicionar(centro(this.x), centro(this.y), 0);
     // Faz o navegador aplicar a posicao inicial agora. Sem isso, o primeiro passo
     // da proxima execucao viraria uma animacao saindo do lugar antigo.
@@ -120,6 +125,14 @@ export class Cena {
   // Mostra um passo do interpretador. `duracao` em milissegundos.
   mostrarPasso(passo, duracao) {
     const tempo = Math.round(duracao * 0.8);
+    this.olhar.setAttribute('visibility', 'hidden');
+    if (passo.acao === 'testar' && passo.alvo) {
+      // Mostra a casa que o robo olhou: verde se tem caminho, vermelha se nao tem.
+      this.olhar.setAttribute('x', passo.alvo.x * TAM + 4);
+      this.olhar.setAttribute('y', passo.alvo.y * TAM + 4);
+      this.olhar.setAttribute('class', `casa-olhada ${passo.resposta ? 'sim' : 'nao'}`);
+      this.olhar.setAttribute('visibility', 'visible');
+    }
     if (passo.direcao !== this.direcao) {
       const giro = (passo.direcao - this.direcao + 4) % 4;
       this.angulo += giro === 3 ? -90 : giro * 90;

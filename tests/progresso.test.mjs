@@ -80,3 +80,68 @@ test('com o armazenamento bloqueado, nada quebra', () => {
   assert.doesNotThrow(() => p.salvarPrograma('1-1', {}));
   assert.equal(p.apagarTudo(), false);
 });
+
+// --------------------------------------------------------------------------
+// Medalhas, cores do robo, avisos vistos e preferencias.
+
+const r = await import('../src/recompensas.js');
+const { NIVEIS, buscarNivel } = await import('../src/niveis.js');
+
+test('preferências guardam e conferem o tipo', () => {
+  assert.equal(p.preferencia('som', true), true);
+  p.guardarPreferencia('som', false);
+  assert.equal(p.preferencia('som', true), false);
+  p.guardarPreferencia('velocidade', 'rapido');
+  assert.equal(p.preferencia('velocidade', 500), 500, 'tipo errado volta para o padrão');
+});
+
+test('avisos já vistos', () => {
+  assert.equal(p.jaViu('apresentacao-mundo-2'), false);
+  p.marcarVisto('apresentacao-mundo-2');
+  assert.equal(p.jaViu('apresentacao-mundo-2'), true);
+});
+
+test('medalhas da primeira vitória', () => {
+  const nivel = buscarNivel(1, 1);
+  p.registrarEstrelas(nivel.id, 3);
+  const novas = r.medalhasDaVitoria({ nivel, estrelas: 3, usouDica: false, errosAntes: 0 }).map((m) => m.id);
+  assert.deepEqual(novas.sort(), ['capricho', 'de-primeira', 'primeira']);
+  // Na segunda vez, nada é novo.
+  assert.deepEqual(r.medalhasDaVitoria({ nivel, estrelas: 3, usouDica: false, errosAntes: 0 }), []);
+});
+
+test('medalha de persistência e de mundo completo', () => {
+  for (const fase of [1, 2, 3]) p.registrarEstrelas(`2-${fase}`, 2);
+  const ultimo = buscarNivel(2, 4);
+  p.registrarEstrelas(ultimo.id, 1);
+  const novas = r.medalhasDaVitoria({ nivel: ultimo, estrelas: 1, usouDica: true, errosAntes: 3 }).map((m) => m.id);
+  assert.ok(novas.includes('persistente'));
+  assert.ok(novas.includes('curioso'));
+  assert.ok(novas.includes('mundo-2'));
+  assert.ok(!novas.includes('colecionador'));
+});
+
+test('cores do robô liberadas pelas estrelas', () => {
+  assert.equal(r.corDoRobo().id, 'azul');
+  p.guardarPreferencia('corRobo', 'verde');
+  assert.equal(r.corDoRobo().id, 'azul', 'verde ainda não foi liberado');
+  for (const id of ['1-1', '1-2']) p.registrarEstrelas(id, 3);
+  assert.equal(r.estrelasTotais(), 6);
+  assert.equal(r.corDoRobo().id, 'verde');
+  assert.deepEqual(r.coresNovas(3, 6).map((c) => c.id), ['verde']);
+});
+
+test('próxima fase para jogar segue a ordem do jogo', () => {
+  assert.equal(r.proximaFaseParaJogar().id, '1-1');
+  p.registrarEstrelas('1-1', 1);
+  assert.equal(r.proximaFaseParaJogar().id, '1-2');
+  for (const n of NIVEIS) p.registrarEstrelas(n.id, 3);
+  assert.equal(r.proximaFaseParaJogar(), null);
+  assert.ok(r.medalhasDaVitoria({ nivel: buscarNivel(6, 4), estrelas: 3, usouDica: true, errosAntes: 0 }).some((m) => m.id === 'campeao'));
+});
+
+test('com o armazenamento bloqueado, a mesma medalha não se repete na página', () => {
+  armazenamento.bloqueado = true;
+  assert.equal(p.ganharMedalha('detetive-teste'), true);
+  assert.equal(p.ganharMedalha('detetive-teste'), false);
+});

@@ -37,13 +37,68 @@ const SEGUIR_CAMINHO = {
   senao: [{ se: 'esquerda', faca: ['esquerda'], senao: ['direita'] }],
 };
 
+// `novos`: blocos que o mundo apresenta (aparecem primeiro na caixa de blocos).
+// `apresentacao`: cartao "Bloco novo!" mostrado na primeira vez que a crianca entra no mundo.
 export const MUNDOS = [
-  { numero: 1, nome: 'Sequência', descricao: 'Dê os passos na ordem certa.' },
-  { numero: 2, nome: 'Repetição', descricao: 'Repita passos sem montar tudo de novo.' },
-  { numero: 3, nome: 'Condições', descricao: 'O robô olha o caminho antes de andar.' },
-  { numero: 4, nome: 'Repetir até chegar', descricao: 'Repita até o robô chegar à estrela.' },
-  { numero: 5, nome: 'Funções', descricao: 'Dê um nome a um grupo de passos e use quando quiser.' },
-  { numero: 6, nome: 'Desafio final', descricao: 'Junte tudo o que você aprendeu.' },
+  { numero: 1, nome: 'Sequência', descricao: 'Dê os passos na ordem certa.', novos: [] },
+  {
+    numero: 2,
+    nome: 'Repetição',
+    descricao: 'Repita passos sem montar tudo de novo.',
+    novos: ['repita'],
+    apresentacao: {
+      titulo: 'Bloco novo: repita',
+      texto: 'Coloque blocos dentro da "boca" do repita. Ele faz tudo o que está lá dentro várias vezes.',
+      exemplo: [{ repita: 3, faca: ['andar'] }],
+    },
+  },
+  {
+    numero: 3,
+    nome: 'Condições',
+    descricao: 'O robô olha o caminho antes de andar.',
+    novos: ['se', 'se_senao'],
+    apresentacao: {
+      titulo: 'Blocos novos: se e senão',
+      texto: 'O robô olha antes de agir. Se tiver caminho, ele faz o que está no "se". Se não tiver, faz o que está no "senão".',
+      exemplo: [{ se: 'frente', faca: ['andar'], senao: ['direita'] }],
+    },
+  },
+  {
+    numero: 4,
+    nome: 'Repetir até chegar',
+    descricao: 'Repita até o robô chegar à estrela.',
+    novos: ['repita_ate'],
+    apresentacao: {
+      titulo: 'Bloco novo: repita até chegar',
+      texto: 'Ele repete os blocos de dentro até o robô chegar à estrela. Não precisa contar!',
+      exemplo: [{ ate: ['andar'] }],
+    },
+  },
+  {
+    numero: 5,
+    nome: 'Funções',
+    descricao: 'Dê um nome a um grupo de passos e use quando quiser.',
+    novos: ['funcao'],
+    apresentacao: {
+      titulo: 'Bloco novo: função',
+      texto: 'Monte um grupo de blocos dentro da função e dê um nome. Depois, use o bloco "usar" com esse nome quantas vezes quiser.',
+      exemplo: {
+        funcoes: { pulo: ['esquerda', 'andar', 'direita'] },
+        programa: [{ usar: 'pulo' }, 'andar', { usar: 'pulo' }],
+      },
+    },
+  },
+  {
+    numero: 6,
+    nome: 'Desafio final',
+    descricao: 'Junte tudo o que você aprendeu.',
+    novos: [],
+    apresentacao: {
+      titulo: 'Desafio final!',
+      texto: 'Agora você junta tudo. Atenção: aqui cada fase tem um limite de blocos.',
+      exemplo: null,
+    },
+  },
 ];
 
 export const NIVEIS = [

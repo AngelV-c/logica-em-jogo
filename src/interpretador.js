@@ -143,7 +143,9 @@ export function executar(programa, nivel) {
         return;
       case 'se': {
         const livreAgora = caminhoLivre(no.lado);
-        if (!registrar(no.id, 'testar', { resposta: livreAgora })) return;
+        const d = (estado.direcao + GIRO[no.lado]) % 4;
+        const alvo = { x: estado.x + DX[d], y: estado.y + DY[d] };
+        if (!registrar(no.id, 'testar', { resposta: livreAgora, lado: no.lado, alvo })) return;
         rodar(livreAgora ? no.corpo : no.senao);
         return;
       }

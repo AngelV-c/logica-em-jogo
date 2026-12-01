@@ -8,23 +8,43 @@
 </head>
 <body class="pagina-jogo">
   <header class="topo">
-    <a class="botao botao-voltar" href="index.html">← Início</a>
+    <a class="botao botao-voltar" href="index.html">← Mapa</a>
     <div class="topo-titulo">
       <p id="mundo-nome" class="mundo-nome"></p>
       <h1 id="titulo-fase">Lógica em Jogo</h1>
     </div>
     <nav id="fases" class="fases" aria-label="Fases deste mundo"></nav>
+    <div class="topo-acoes">
+      <button id="botao-som" class="botao botao-secundario botao-icone" type="button" aria-pressed="true" aria-label="Som" title="Som ligado">
+        <span aria-hidden="true">🔊</span>
+      </button>
+      <button id="botao-ajuda" class="botao botao-secundario botao-icone" type="button" aria-label="Como jogar">
+        <span aria-hidden="true">?</span>
+      </button>
+    </div>
   </header>
+
+  <p id="faixa-solucao" class="faixa" hidden>Solução do professor. O que você mudar aqui não fica salvo.</p>
 
   <main id="jogo" class="jogo">
     <section class="painel" aria-label="Robô e controles">
       <p id="instrucao" class="instrucao"></p>
+      <p id="meta" class="meta"></p>
+
       <div class="cena-moldura">
         <svg id="cena" class="cena" role="img" aria-label="Grade do jogo" xmlns="http://www.w3.org/2000/svg"></svg>
+        <p id="pensamento" class="pensamento" aria-hidden="true" hidden></p>
       </div>
+
+      <div class="balao">
+        <span class="balao-rosto" aria-hidden="true">🤖</span>
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+      </div>
+
       <div class="controles">
         <button id="botao-comecar" class="botao botao-comecar" type="button">▶ Começar</button>
-        <button id="botao-recomecar" class="botao botao-secundario" type="button">↺ Recomeçar</button>
+        <button id="botao-passo" class="botao botao-secundario" type="button">👣 Um passo</button>
+        <button id="botao-voltar-robo" class="botao botao-secundario" type="button">↺ Voltar o robô</button>
         <label class="velocidade">
           Velocidade
           <select id="velocidade">
@@ -34,37 +54,74 @@
           </select>
         </label>
       </div>
-      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
-      <p id="contador" class="contador"></p>
-      <p id="aviso-soltos" class="contador" hidden>Os blocos claros estão soltos e não funcionam. Encaixe embaixo de "▶ ao começar".</p>
+
       <div class="caixa-dicas">
-        <button id="botao-dica" class="botao botao-secundario" type="button">Quero uma dica</button>
+        <button id="botao-dica" class="botao botao-dica" type="button">💡 Quero uma dica</button>
         <ol id="dicas" class="dicas" aria-live="polite"></ol>
       </div>
     </section>
 
     <section class="coluna-blocos" aria-label="Blocos">
       <div class="barra-blocos">
-        <button id="botao-menor" class="botao botao-secundario" type="button" aria-label="Blocos menores">− Menor</button>
-        <button id="botao-maior" class="botao botao-secundario" type="button" aria-label="Blocos maiores">+ Maior</button>
-        <button id="botao-limpar" class="botao botao-secundario" type="button">Limpar tudo</button>
+        <button id="botao-desfazer" class="botao botao-secundario" type="button">↶ Desfazer</button>
+        <button id="botao-refazer" class="botao botao-secundario" type="button">↷ Refazer</button>
+        <button id="botao-menor" class="botao botao-secundario botao-icone" type="button" aria-label="Blocos menores">−</button>
+        <button id="botao-maior" class="botao botao-secundario botao-icone" type="button" aria-label="Blocos maiores">+</button>
+        <button id="botao-limpar" class="botao botao-secundario" type="button">🗑 Limpar tudo</button>
       </div>
-      <div id="area-blocos" class="area-blocos"></div>
+      <div id="area-blocos" class="area-blocos">
+        <p id="aviso-blocos" class="aviso-blocos" role="status" aria-live="polite"></p>
+        <div id="tutorial" class="tutorial" hidden>
+          <ol class="tutorial-passos">
+            <li>Arraste um bloco azul.</li>
+            <li>Encaixe embaixo de "▶ ao começar".</li>
+            <li>Aperte "▶ Começar".</li>
+          </ol>
+          <span id="tutorial-mao" class="tutorial-mao" aria-hidden="true">👆</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <div id="aviso" class="aviso" hidden>
-    <p>Este mundo ainda está sendo construído.</p>
-    <a class="botao" href="jogar.html?mundo=1&amp;fase=1">Jogar o Mundo 1</a>
+    <p>Esta fase não existe.</p>
+    <a class="botao" href="index.html">Ir para o mapa</a>
   </div>
 
-  <dialog id="vitoria" class="vitoria" aria-labelledby="vitoria-titulo" aria-describedby="vitoria-estrelas vitoria-blocos">
+  <dialog id="vitoria" class="vitoria" aria-labelledby="vitoria-titulo" aria-describedby="vitoria-estrelas vitoria-blocos vitoria-extra">
     <h2 id="vitoria-titulo">Você conseguiu!</h2>
     <p id="vitoria-estrelas" class="vitoria-estrelas" role="img"></p>
     <p id="vitoria-blocos"></p>
+    <div id="vitoria-extra" class="vitoria-extra"></div>
     <div class="vitoria-botoes">
-      <a id="vitoria-proxima" class="botao" href="index.html">Próxima fase →</a>
+      <a id="vitoria-proxima" class="botao botao-comecar" href="index.html">Próxima fase →</a>
       <button id="vitoria-ficar" class="botao botao-secundario" type="button">Ficar nesta fase</button>
+    </div>
+  </dialog>
+
+  <dialog id="ajuda" class="janela" aria-labelledby="ajuda-titulo">
+    <h2 id="ajuda-titulo">Como jogar</h2>
+    <ol class="lista-ajuda">
+      <li>Arraste os blocos da coluna da esquerda para o espaço branco.</li>
+      <li>Encaixe um embaixo do outro, começando embaixo de "▶ ao começar".</li>
+      <li>Aperte "▶ Começar" e veja o robô andar.</li>
+      <li>Errou? Aperte "↶ Desfazer" ou arraste o bloco de volta para a coluna da esquerda para jogar fora.</li>
+      <li>Quer ver devagar? Use "👣 Um passo".</li>
+      <li>Leve o robô até a estrela usando poucos blocos para ganhar ★★★.</li>
+    </ol>
+    <div id="ajuda-novo"></div>
+    <div class="vitoria-botoes">
+      <button id="ajuda-fechar" class="botao" type="button">Entendi!</button>
+    </div>
+  </dialog>
+
+  <dialog id="novo-bloco" class="janela" aria-labelledby="novo-titulo" aria-describedby="novo-texto">
+    <p class="selo-novo" aria-hidden="true">Novo!</p>
+    <h2 id="novo-titulo"></h2>
+    <p id="novo-texto"></p>
+    <div id="novo-exemplo" class="novo-exemplo" inert></div>
+    <div class="vitoria-botoes">
+      <button id="novo-fechar" class="botao botao-comecar" type="button">Entendi!</button>
     </div>
   </dialog>
 

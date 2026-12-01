@@ -14,6 +14,8 @@ export const CORES = {
   funcao: '#AD1457',
 };
 
+const VEZES_DO_REPITA = Array.from({ length: 19 }, (_, i) => [String(i + 2), String(i + 2)]);
+
 const LADOS = [
   ['à frente', 'frente'],
   ['à esquerda', 'esquerda'],
@@ -55,7 +57,8 @@ const DEFINICOES = [
   {
     type: 'repita',
     message0: 'repita %1 vezes',
-    args0: [{ type: 'field_number', name: 'VEZES', value: 2, min: 2, max: 20, precision: 1 }],
+    // Lista de numeros (e nao campo de digitar): mais facil de tocar e nao deixa errar.
+    args0: [{ type: 'field_dropdown', name: 'VEZES', options: VEZES_DO_REPITA }],
     message1: '%1',
     args1: [{ type: 'input_statement', name: 'FACA' }],
     previousStatement: null,
@@ -140,10 +143,12 @@ export function registrarBlocos() {
     }
     this.setColour(CORES.funcao);
   };
+  // O bloco de usar a funcao mostra "usar degrau" (e nao so "degrau").
   const chamada = Blockly.Blocks.procedures_callnoreturn;
   const initChamada = chamada.init;
   chamada.init = function initChamadaColorida() {
     initChamada.call(this);
+    this.getInput('TOPROW')?.insertFieldAt(0, 'usar');
     this.setColour(CORES.funcao);
   };
 }
@@ -176,6 +181,30 @@ export function simplificarMenu() {
   });
 }
 
+// Desenho dos blocos: o "zelos" do Blockly com campos (lista de numeros, nome da funcao)
+// de pelo menos 44 px de altura, para dedos de criancas.
+export const RENDERIZADOR = 'logicaEmJogo';
+let renderizadorRegistrado = false;
+
+export function registrarRenderizador() {
+  if (renderizadorRegistrado || !Blockly.zelos) return;
+  renderizadorRegistrado = true;
+  class Constantes extends Blockly.zelos.ConstantProvider {
+    // O Blockly recalcula a altura dos campos a partir da fonte do tema; ajusta depois disso.
+    setFontConstants_(theme) {
+      super.setFontConstants_(theme);
+      this.FIELD_BORDER_RECT_HEIGHT = Math.max(this.FIELD_BORDER_RECT_HEIGHT, 44);
+      this.FIELD_DROPDOWN_BORDER_RECT_HEIGHT = Math.max(this.FIELD_DROPDOWN_BORDER_RECT_HEIGHT, 44);
+    }
+  }
+  class Renderizador extends Blockly.zelos.Renderer {
+    makeConstants_() {
+      return new Constantes();
+    }
+  }
+  Blockly.blockRendering.register(RENDERIZADOR, Renderizador);
+}
+
 let tema = null;
 
 // Tema dos blocos: texto grande e chapeu no bloco "ao comecar".
@@ -192,9 +221,11 @@ export function temaDoJogo() {
 
 // Caixa de ferramentas sempre aberta (flyout) com os blocos permitidos no nivel.
 // `funcoes` sao os nomes das funcoes ja criadas, para oferecer o bloco de usar cada uma.
-export function caixaDeFerramentas(permitidos, funcoes = []) {
+// `novos` (blocos que o mundo apresenta) vem primeiro, para a crianca achar logo.
+export function caixaDeFerramentas(permitidos, funcoes = [], novos = []) {
   const contents = [];
-  for (const nome of permitidos) {
+  const ordem = [...novos.filter((n) => permitidos.includes(n)), ...permitidos.filter((n) => !novos.includes(n))];
+  for (const nome of ordem) {
     if (nome === 'funcao') {
       // Sem o nome aqui, o Blockly 13 mostra a funcao com o campo de nome vazio.
       contents.push({ kind: 'block', type: 'procedures_defnoreturn', fields: { NAME: NOME_NOVA_FUNCAO } });
@@ -220,7 +251,7 @@ function paraBloco(item) {
     return { type };
   }
   if ('repita' in item) {
-    return { type: 'repita', fields: { VEZES: item.repita }, inputs: entrada('FACA', item.faca) };
+    return { type: 'repita', fields: { VEZES: String(item.repita) }, inputs: entrada('FACA', item.faca) };
   }
   if ('se' in item) {
     const comSenao = Array.isArray(item.senao);

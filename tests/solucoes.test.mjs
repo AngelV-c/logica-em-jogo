@@ -147,3 +147,26 @@ test('bloco desativado dentro do programa não roda', () => {
   assert.equal(executar(lerPrograma(workspace), corredor).motivo, 'parou');
   workspace.dispose();
 });
+
+test('"repita" usa uma lista de 2 a 20 (sem digitar)', () => {
+  const workspace = carregar(paraBlockly([{ repita: 7, faca: ['andar'] }]));
+  const repita = workspace.getAllBlocks(false).find((b) => b.type === 'repita');
+  assert.equal(repita.getFieldValue('VEZES'), '7');
+  const opcoes = repita.getField('VEZES').getOptions().map((o) => o[1]);
+  assert.equal(opcoes[0], '2');
+  assert.equal(opcoes.at(-1), '20');
+  workspace.dispose();
+});
+
+test('bloco de usar a função diz "usar" antes do nome', () => {
+  const workspace = carregar(paraBlockly({ funcoes: { pulo: ['andar'] }, programa: [{ usar: 'pulo' }] }));
+  const chamada = workspace.getAllBlocks(false).find((b) => b.type === 'procedures_callnoreturn');
+  assert.match(chamada.toString(), /^usar pulo/);
+  workspace.dispose();
+});
+
+test('blocos novos do mundo vêm primeiro na caixa', async () => {
+  const { caixaDeFerramentas } = await import('../src/blocos.js');
+  const caixa = caixaDeFerramentas(['andar', 'virar_esquerda', 'repita'], [], ['repita']);
+  assert.equal(caixa.contents[0].type, 'repita');
+});

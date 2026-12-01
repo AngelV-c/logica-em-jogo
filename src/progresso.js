@@ -1,12 +1,14 @@
-// Progresso de quem joga: estrelas de cada fase e o ultimo programa montado.
+// Progresso de quem joga: estrelas de cada fase, ultimo programa montado, medalhas,
+// avisos ja vistos e preferencias (som, velocidade, tamanho dos blocos, cor do robo).
 // Fica SO no navegador (localStorage). Nada e enviado para lugar nenhum.
 // Toda leitura e escrita fica dentro de try/catch: se o navegador bloquear o
 // armazenamento (janela anonima, configuracao da escola), o jogo continua funcionando.
 
 const CHAVE = 'logica-em-jogo:v1';
+const PARTES = ['estrelas', 'programas', 'medalhas', 'vistos', 'preferencias'];
 
 function vazio() {
-  return { estrelas: {}, programas: {} };
+  return Object.fromEntries(PARTES.map((parte) => [parte, {}]));
 }
 
 function ler() {
@@ -15,10 +17,11 @@ function ler() {
     if (!texto) return vazio();
     const dados = JSON.parse(texto);
     if (!dados || typeof dados !== 'object') return vazio();
-    return {
-      estrelas: dados.estrelas && typeof dados.estrelas === 'object' ? dados.estrelas : {},
-      programas: dados.programas && typeof dados.programas === 'object' ? dados.programas : {},
-    };
+    const limpo = vazio();
+    for (const parte of PARTES) {
+      if (dados[parte] && typeof dados[parte] === 'object' && !Array.isArray(dados[parte])) limpo[parte] = dados[parte];
+    }
+    return limpo;
   } catch {
     return vazio();
   }
@@ -66,6 +69,7 @@ export function salvarPrograma(id, programa) {
 }
 
 export function apagarTudo() {
+  anunciadas.clear();
   try {
     globalThis.localStorage?.removeItem(CHAVE);
     return true;
@@ -77,4 +81,54 @@ export function apagarTudo() {
 // Texto curto com as estrelas cheias e vazias.
 export function desenharEstrelas(quantas) {
   return '★'.repeat(quantas) + '☆'.repeat(3 - quantas);
+}
+
+export function totalDeEstrelas(ids) {
+  return ids.reduce((soma, id) => soma + estrelasDe(id), 0);
+}
+
+// ---------------------------------------------------------------- medalhas
+
+export function temMedalha(id) {
+  return ler().medalhas[id] === true;
+}
+
+// Medalhas ja anunciadas nesta pagina: se o navegador bloquear o armazenamento,
+// a mesma medalha nao aparece de novo a cada vitoria.
+const anunciadas = new Set();
+
+// Marca a medalha. Devolve true so se ela era nova.
+export function ganharMedalha(id) {
+  const dados = ler();
+  if (dados.medalhas[id] === true || anunciadas.has(id)) return false;
+  anunciadas.add(id);
+  dados.medalhas[id] = true;
+  gravar(dados);
+  return true;
+}
+
+// ---------------------------------------------------------------- avisos ja vistos
+
+export function jaViu(chave) {
+  return ler().vistos[chave] === true;
+}
+
+export function marcarVisto(chave) {
+  const dados = ler();
+  dados.vistos[chave] = true;
+  gravar(dados);
+}
+
+// ---------------------------------------------------------------- preferencias
+
+// Le uma preferencia; se nao existir ou for de outro tipo, devolve o padrao.
+export function preferencia(nome, padrao) {
+  const valor = ler().preferencias[nome];
+  return typeof valor === typeof padrao ? valor : padrao;
+}
+
+export function guardarPreferencia(nome, valor) {
+  const dados = ler();
+  dados.preferencias[nome] = valor;
+  gravar(dados);
 }

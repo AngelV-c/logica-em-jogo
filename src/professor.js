@@ -1,6 +1,6 @@
 // Modo professor: objetivos de cada mundo e, para cada fase, dicas e solucao de referencia
 // (em texto e em blocos). As solucoes vem de src/niveis.js, as mesmas usadas no teste.
-import { paraBlockly, registrarBlocos, temaDoJogo } from './blocos.js';
+import { RENDERIZADOR, paraBlockly, registrarBlocos, registrarRenderizador, temaDoJogo } from './blocos.js';
 import { MUNDOS, niveisDoMundo } from './niveis.js';
 
 const Blockly = globalThis.Blockly;
@@ -91,7 +91,7 @@ function mostrarBlocos(container, nivel) {
   container.dataset.pronto = '1';
   const workspace = Blockly.inject(container, {
     readOnly: true,
-    renderer: 'zelos',
+    renderer: RENDERIZADOR,
     theme: temaDoJogo(),
     media: 'vendor/blockly/media/',
     move: { scrollbars: false, drag: false, wheel: false },
@@ -128,6 +128,10 @@ function cartaoDaFase(nivel) {
       class: 'botao botao-secundario',
       href: `jogar.html?mundo=${nivel.mundo}&fase=${nivel.fase}&solucao=1`,
       texto: 'Abrir no jogo com a solução montada',
+    }), ' ', criar('a', {
+      class: 'botao botao-secundario',
+      href: `jogar.html?mundo=${nivel.mundo}&fase=${nivel.fase}`,
+      texto: 'Abrir a fase vazia',
     })),
   );
   detalhes.addEventListener('toggle', () => {
@@ -149,9 +153,15 @@ function secaoDoMundo(mundo) {
 }
 
 registrarBlocos();
+registrarRenderizador();
 document.getElementById('mundos').replaceChildren(...MUNDOS.map(secaoDoMundo));
-document.getElementById('abrir-tudo').addEventListener('click', () => {
+// Um botao so para abrir ou fechar todas as fases.
+const botaoTudo = document.getElementById('abrir-tudo');
+botaoTudo.addEventListener('click', () => {
+  const abrir = botaoTudo.getAttribute('aria-expanded') !== 'true';
   document.querySelectorAll('.fase-professor').forEach((d) => {
-    d.open = true;
+    d.open = abrir;
   });
+  botaoTudo.setAttribute('aria-expanded', String(abrir));
+  botaoTudo.textContent = abrir ? 'Fechar todas as fases' : 'Abrir todas as fases';
 });

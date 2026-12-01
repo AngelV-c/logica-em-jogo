@@ -218,13 +218,15 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-/* Página de jogo */
+/* Página de jogo: tudo numa tela só (grade, controles e blocos), sem rolar a página. */
 
 .pagina-jogo {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding-bottom: 16px;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: 12px;
+  overflow: hidden;
 }
 
 .topo {
@@ -232,7 +234,7 @@ select:focus-visible {
   align-items: center;
   gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 12px 0;
+  padding: 8px 0;
 }
 
 .topo-titulo {
@@ -248,7 +250,17 @@ select:focus-visible {
 
 .topo h1 {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
+}
+
+.topo-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.botao-icone {
+  padding: 4px 10px;
+  font-size: 1.25rem;
 }
 
 .fases {
@@ -256,23 +268,32 @@ select:focus-visible {
   gap: 8px;
 }
 
+/* Botão de cada fase: número em cima, estrelas ganhas embaixo. */
 .fase-link {
+  position: relative;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 62px;
+  height: 62px;
   border: 3px solid var(--primaria);
-  border-radius: 50%;
+  border-radius: 14px;
   background: var(--superficie);
   color: var(--primaria-escura);
   font-weight: 700;
+  line-height: 1.1;
   text-decoration: none;
 }
 
-/* Fase já feita: fundo verde-claro e um visto no canto (não só a cor muda). */
-.fase-link {
-  position: relative;
+.fase-numero {
+  font-size: 1.15rem;
+}
+
+.fase-estrelas {
+  font-size: 18px;
+  color: #7a5300;
+  letter-spacing: -1px;
 }
 
 .fase-link.feita {
@@ -281,19 +302,9 @@ select:focus-visible {
   color: #1b5e20;
 }
 
-.fase-link.feita::after {
-  content: "✓";
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #2e7d32;
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 22px;
-  text-align: center;
+.fase-link.perfeita {
+  border-color: #b07800;
+  background: #fff8e1;
 }
 
 .fase-link[aria-current="page"] {
@@ -302,29 +313,63 @@ select:focus-visible {
   color: #ffffff;
 }
 
+.fase-link[aria-current="page"] .fase-estrelas {
+  color: #ffffff;
+}
+
+.faixa {
+  margin: 0 0 8px;
+  padding: 8px 14px;
+  border: 2px solid #b07800;
+  border-radius: 10px;
+  background: #fff3cd;
+  color: #5c4400;
+  font-weight: 700;
+}
+
 .jogo {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(320px, 38%) 1fr;
+  grid-template-columns: minmax(320px, 40%) 1fr;
   gap: 16px;
-  max-width: none;
   width: 100%;
+  max-width: none;
   min-height: 0;
 }
 
 .painel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 6px 4px 2px;
 }
 
 .instrucao {
   margin: 0;
   font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.meta.acima-da-meta {
+  color: #8a4b00;
+}
+
+.meta.no-limite {
+  color: #8a1c1c;
 }
 
 .cena-moldura {
+  position: relative;
+  flex-shrink: 0;
   border: 3px solid var(--borda);
   border-radius: var(--raio);
   background: #2f5d2a;
@@ -335,14 +380,78 @@ select:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 55vh;
+  max-height: 42vh;
+  max-height: 42dvh;
+}
+
+/* O que o robô "pensa" quando testa um caminho ("Tem caminho à frente? Sim!"). */
+.pensamento {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  margin: 0;
+  padding: 4px 14px;
+  border: 3px solid #1f2328;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2328;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Balão de fala do robô Bit. */
+.balao {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 3px solid var(--borda);
+  border-radius: 18px;
+  background: var(--superficie);
+}
+
+.balao-rosto {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.balao .mensagem {
+  margin: 0;
+  font-weight: 700;
+}
+
+.balao.sucesso {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.balao.sucesso .mensagem {
+  color: #1b5e20;
+}
+
+.balao.falha {
+  border-color: #c62828;
+  background: #fdecea;
+}
+
+.balao.falha .mensagem {
+  color: #8a1c1c;
 }
 
 .controles {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.botao-parar,
+.botao-parar:hover {
+  background: #c62828;
+  border-color: #c62828;
 }
 
 .velocidade {
@@ -362,64 +471,32 @@ select:focus-visible {
   font: inherit;
 }
 
-.mensagem {
-  min-height: 1.5em;
-  margin: 0;
-  padding: 0;
-  font-weight: 700;
-}
-
-.mensagem.sucesso,
-.mensagem.falha {
-  padding: 10px 14px;
-  border-radius: 10px;
-}
-
-.mensagem.sucesso {
-  background: #e8f5e9;
-  color: #1b5e20;
-}
-
-.mensagem.falha {
-  background: #fdecea;
-  color: #8a1c1c;
-}
-
-.contador {
-  margin: 0;
-  color: var(--texto-suave);
-}
-
-.contador.acima-da-meta {
-  color: #8a4b00;
-}
-
-.coluna-blocos {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.barra-blocos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.barra-blocos .botao {
-  padding: 4px 14px;
-}
-
-#botao-limpar {
-  margin-left: auto;
-}
-
 .caixa-dicas {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+}
+
+.botao-dica {
+  border-color: #b07800;
+  background: #fff8e1;
+  color: #5c4400;
+}
+
+.botao-dica:hover {
+  border-color: #7a5300;
+  background: #ffecb3;
+  color: #5c4400;
+}
+
+.botao-dica.chamando {
+  animation: pulsar 0.9s ease-in-out 4;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 
 .dicas {
@@ -430,15 +507,61 @@ select:focus-visible {
 .dicas li {
   margin: 4px 0;
   padding: 8px 12px;
-  border-left: 4px solid var(--foco);
+  border-left: 4px solid #b07800;
   border-radius: 6px;
   background: #fff8e1;
+}
+
+.coluna-blocos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.barra-blocos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.barra-blocos .botao {
+  padding: 4px 12px;
+}
+
+#botao-limpar {
+  margin-left: auto;
+}
+
+/* Aviso sobre os blocos (solto, limite): flutua no pé da área de blocos, sem empurrar nada. */
+.aviso-blocos {
+  position: absolute;
+  left: 12px;
+  right: 72px;
+  bottom: 12px;
+  z-index: 4;
+  margin: 0;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.aviso-blocos:empty {
+  display: none;
+}
+
+.aviso-blocos.ativo {
+  padding: 8px 12px;
+  border: 2px solid #b07800;
+  border-radius: 10px;
+  background: #fff3cd;
+  color: #5c4400;
 }
 
 .area-blocos {
   position: relative;
   flex: 1;
-  min-height: 480px;
+  min-height: 260px;
   border: 3px solid var(--borda);
   border-radius: var(--raio);
   overflow: hidden;
@@ -451,19 +574,78 @@ select:focus-visible {
   inset: 0;
 }
 
+/* Tablet em pé e telas estreitas: grade e controles em cima, blocos embaixo. */
 @media (max-width: 900px) {
   .jogo {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
   }
 
-  /* Tablet em pé: grade menor para sobrar espaço para os blocos. */
+  .painel {
+    max-height: 56vh;
+    max-height: 56dvh;
+  }
+
   .cena {
-    max-height: 28vh;
+    max-height: 20vh;
+    max-height: 20dvh;
   }
 
   .area-blocos {
-    min-height: 60vh;
+    min-height: 200px;
   }
+}
+
+/* Telas muito baixas (celular deitado): deixa a página rolar. */
+@media (max-height: 560px) {
+  .pagina-jogo {
+    height: auto;
+    overflow: visible;
+  }
+
+  .area-blocos {
+    min-height: 360px;
+  }
+}
+
+/* Tutorial da primeira fase: passos e uma mãozinha mostrando o arrastar. */
+.tutorial {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tutorial-passos {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: 270px;
+  margin: 0;
+  padding: 10px 14px 10px 34px;
+  border: 3px solid #b07800;
+  border-radius: 14px;
+  background: #fff8e1;
+  color: #1f2328;
+  font-weight: 700;
+}
+
+.tutorial-mao {
+  position: absolute;
+  left: var(--de-x, 40px);
+  top: var(--de-y, 40px);
+  font-size: 2.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+  animation: arrastar 2.6s ease-in-out infinite;
+}
+
+@keyframes arrastar {
+  0%, 12% { left: var(--de-x); top: var(--de-y); opacity: 0; }
+  20% { left: var(--de-x); top: var(--de-y); opacity: 1; }
+  70% { left: var(--para-x); top: var(--para-y); opacity: 1; }
+  85%, 100% { left: var(--para-x); top: var(--para-y); opacity: 0; }
 }
 
 .aviso {
@@ -653,4 +835,513 @@ select:focus-visible {
 .blocklyTooltipDiv {
   font: 18px system-ui, "Segoe UI", Roboto, sans-serif;
   padding: 6px 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Camada de jogo: casa olhada, bloco com erro, vitória, janelas,      */
+/* confete e avisos rápidos.                                           */
+
+/* Casa que o robô olhou num "se": verde se tem caminho, vermelha se não tem. */
+.casa-olhada.sim {
+  fill: rgb(46 125 50 / 0.35);
+  stroke: #2e7d32;
+  stroke-width: 4;
+}
+
+.casa-olhada.nao {
+  fill: rgb(198 40 40 / 0.3);
+  stroke: #c62828;
+  stroke-width: 4;
+}
+
+/* Bloco que fez o robô bater na parede. */
+.blocklyBlock.bloco-erro > .blocklyPath {
+  filter: drop-shadow(0 0 4px #c62828);
+  stroke: #c62828 !important;
+  stroke-width: 6px !important;
+}
+
+/* Janelas (vitória, ajuda, bloco novo) */
+.janela {
+  max-width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  border: 3px solid var(--primaria);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.janela::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.janela h2 {
+  margin-top: 0;
+}
+
+.lista-ajuda li {
+  margin: 8px 0;
+}
+
+.selo-novo {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: #c62828;
+  color: #ffffff;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.novo-exemplo {
+  position: relative;
+  height: 160px;
+  margin: 12px 0;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.novo-exemplo > .injectionDiv {
+  position: absolute;
+  inset: 0;
+}
+
+.vitoria-estrelas span {
+  display: inline-block;
+}
+
+.estrela-cheia {
+  color: #b07800;
+  animation: aparecer 0.5s ease-out both;
+}
+
+.estrela-vazia {
+  color: #6b7785;
+}
+
+@keyframes aparecer {
+  0% { transform: scale(0) rotate(-120deg); opacity: 0; }
+  70% { transform: scale(1.35) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.vitoria-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vitoria-mundo {
+  margin: 0;
+  color: #1b5e20;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.vitoria-premio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid #b07800;
+  border-radius: 12px;
+  background: #fff8e1;
+  text-align: left;
+}
+
+.premio-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Confete da vitória */
+.confete {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confete span {
+  position: absolute;
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation-name: cair;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes cair {
+  to { transform: translateY(110vh) rotate(var(--giro, 360deg)); }
+}
+
+/* Aviso rápido no canto (medalha nova fora da vitória) */
+.aviso-rapido {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 18px;
+  border: 3px solid #b07800;
+  border-radius: 16px;
+  background: #fff8e1;
+  color: #1f2328;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  transform: translateY(160%);
+  transition: transform 0.35s ease-out;
+}
+
+.aviso-rapido.visivel {
+  transform: none;
+}
+
+.aviso-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estrela-cheia,
+  .botao-dica.chamando,
+  .tutorial-mao {
+    animation: none;
+  }
+
+  .tutorial-mao {
+    left: var(--para-x);
+    top: var(--para-y);
+  }
+
+  .aviso-rapido {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Página inicial: mapa da aventura, medalhas e cor do robô            */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pagina-mapa .apresentacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.painel-jogador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  border: 3px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.robo-mapa {
+  width: 72px;
+  height: 72px;
+}
+
+.total-estrelas {
+  margin: 0;
+  color: #7a5300;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.botao-grande {
+  min-height: 56px;
+  font-size: 1.2rem;
+}
+
+.mapa .mundo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 3px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.mapa .mundo.atual {
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px #bbdefb;
+}
+
+.mapa .mundo.completo {
+  border-color: #2e7d32;
+}
+
+.mundo-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mundo-titulo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.mundo-titulo .nome {
+  font-size: 1.35rem;
+}
+
+.mapa .descricao {
+  margin: 0;
+}
+
+.selo-completo,
+.selo-aqui {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.selo-completo {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.selo-aqui {
+  background: var(--primaria);
+  color: #ffffff;
+}
+
+.trilha {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trilha-fase {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--primaria);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--primaria-escura);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.trilha-numero {
+  font-size: 1.2rem;
+}
+
+.trilha-estrelas {
+  font-size: 18px;
+  color: #7a5300;
+  letter-spacing: -1px;
+}
+
+.trilha-fase.feita {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.trilha-fase.perfeita {
+  border-color: #b07800;
+  background: #fff8e1;
+}
+
+/* Próxima fase: anel azul forte em volta (não só a cor de fundo). */
+.trilha-fase.proxima {
+  border-width: 4px;
+  box-shadow: 0 0 0 4px var(--primaria);
+}
+
+.trilha-fase:hover {
+  border-color: var(--primaria-escura);
+  text-decoration: underline;
+}
+
+.trilha-fase:focus-visible,
+.cor-robo:focus-visible {
+  outline: 4px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.barra-progresso {
+  height: 12px;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--bloqueado);
+  overflow: hidden;
+}
+
+.barra-preenchida {
+  display: block;
+  height: 100%;
+  background: #b07800;
+}
+
+.mapa .estrelas-mundo {
+  margin: 0;
+}
+
+.secao-premios {
+  margin-top: 32px;
+}
+
+.subtitulo-premios {
+  margin: 0 0 12px;
+  color: var(--texto-suave);
+}
+
+.medalhas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medalha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 2px dashed var(--borda);
+  border-radius: 12px;
+  background: var(--bloqueado);
+  color: var(--texto-suave);
+}
+
+.medalha.ganha {
+  border: 2px solid #b07800;
+  background: #fff8e1;
+  color: var(--texto);
+}
+
+.medalha-icone {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.medalha-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.medalha-descricao {
+  font-size: 1rem;
+}
+
+.cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cor-robo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 76px;
+  min-height: 44px;
+  padding: 8px;
+  border: 3px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cor-robo[aria-pressed="true"] {
+  border-color: var(--texto);
+  box-shadow: 0 0 0 3px #ffd54f;
+}
+
+.cor-robo[aria-disabled="true"] {
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+.cor-amostra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.cor-robo[aria-disabled="true"] .cor-amostra {
+  opacity: 0.45;
+}
+
+.cor-nome {
+  font-weight: 700;
+}
+
+/* Cartões do mapa largos o bastante para as 4 fases lado a lado. */
+.pagina-mapa .mapa {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+
+.trilha {
+  flex-wrap: wrap;
+}
+
+/* Modo professor: atalhos para cada mundo. */
+.atalhos-mundos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+
+.atalhos-mundos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* Lista de números do "repita" (e outras listas do Blockly): letra e itens maiores. */
+.blocklyDropDownDiv .blocklyMenuItem {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font: 18px system-ui, "Segoe UI", Roboto, sans-serif;
 }
