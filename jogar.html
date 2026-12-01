@@ -9,17 +9,54 @@
 <body class="pagina-jogo">
   <header class="topo">
     <a class="botao botao-voltar" href="index.html">← Início</a>
-    <h1 id="titulo-fase">Mundo 1 · Fase 1</h1>
+    <div class="topo-titulo">
+      <p id="mundo-nome" class="mundo-nome"></p>
+      <h1 id="titulo-fase">Lógica em Jogo</h1>
+    </div>
+    <nav id="fases" class="fases" aria-label="Fases deste mundo"></nav>
   </header>
 
-  <main class="jogo">
-    <p id="instrucao" class="instrucao">Arraste os blocos da esquerda e encaixe um embaixo do outro.</p>
+  <main id="jogo" class="jogo">
+    <section class="painel" aria-label="Robô e controles">
+      <p id="instrucao" class="instrucao"></p>
+      <div class="cena-moldura">
+        <svg id="cena" class="cena" role="img" aria-label="Grade do jogo" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="controles">
+        <button id="botao-comecar" class="botao botao-comecar" type="button">▶ Começar</button>
+        <button id="botao-recomecar" class="botao botao-secundario" type="button">↺ Recomeçar</button>
+        <label class="velocidade">
+          Velocidade
+          <select id="velocidade">
+            <option value="900">Devagar</option>
+            <option value="500" selected>Normal</option>
+            <option value="220">Rápido</option>
+          </select>
+        </label>
+      </div>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+      <p id="contador" class="contador"></p>
+      <p id="aviso-soltos" class="contador" hidden>Os blocos claros estão soltos e não funcionam. Encaixe embaixo de "▶ ao começar".</p>
+    </section>
+
     <div id="area-blocos" class="area-blocos" aria-label="Área de blocos"></div>
-    <div id="aviso" class="aviso" hidden>
-      <p>Este mundo ainda está sendo construído.</p>
-      <a class="botao" href="jogar.html?mundo=1&amp;fase=1">Jogar o Mundo 1</a>
-    </div>
   </main>
+
+  <div id="aviso" class="aviso" hidden>
+    <p>Este mundo ainda está sendo construído.</p>
+    <a class="botao" href="jogar.html?mundo=1&amp;fase=1">Jogar o Mundo 1</a>
+  </div>
+
+  <dialog id="vitoria" class="vitoria" aria-labelledby="vitoria-titulo">
+    <h2 id="vitoria-titulo">Você conseguiu! ★</h2>
+    <p id="vitoria-blocos"></p>
+    <div class="vitoria-botoes">
+      <a id="vitoria-proxima" class="botao" href="index.html">Próxima fase →</a>
+      <button id="vitoria-ficar" class="botao botao-secundario" type="button">Ficar nesta fase</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="aviso">Para jogar, o navegador precisa estar com o JavaScript ligado.</p></noscript>
 
   <script src="vendor/blockly/blockly_compressed.js"></script>
   <script src="vendor/blockly/blocks_compressed.js"></script>

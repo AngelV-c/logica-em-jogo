@@ -6,10 +6,12 @@
   "author": "Angelo Artur Vilani",
   "type": "module",
   "scripts": {
+    "test": "node --test tests/",
     "vendor": "node scripts/copiar-blockly.mjs",
     "servidor": "python -m http.server 8000"
   },
   "devDependencies": {
-    "blockly": "13.5.0"
+    "blockly": "13.5.0",
+    "jsdom": "30.1.3"
   }
 }
