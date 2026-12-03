@@ -214,6 +214,10 @@ th {
     color: var(--texto);
   }
 
+  h2 {
+    margin-top: 1.8em;
+  }
+
   h2,
   h3 {
     break-after: avoid;
@@ -230,6 +234,11 @@ th {
 
   .nova-pagina {
     break-before: page;
+  }
+
+  /* As 9 linhas de cartões cabem numa folha só */
+  .cartao {
+    min-height: 80px;
   }
 
   /* Cores de fundo dos cartões também no papel */
